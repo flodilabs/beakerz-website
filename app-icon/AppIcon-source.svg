@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- ============================================================
+       BEAKERZ — App Store icon v2
+       Bigger, diagonal composition (gun points up-right at ~22°),
+       fills 80%+ of canvas. Clear at every size.
+       ============================================================ -->
+
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="40%" r="85%">
+      <stop offset="0%"  stop-color="#1f5478"/>
+      <stop offset="50%" stop-color="#0d2a42"/>
+      <stop offset="100%" stop-color="#040c14"/>
+    </radialGradient>
+
+    <linearGradient id="toxicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"  stop-color="#e8ff95"/>
+      <stop offset="40%" stop-color="#9dff3c"/>
+      <stop offset="100%" stop-color="#4a9a0f"/>
+    </linearGradient>
+
+    <linearGradient id="glassShine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%"  stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="metalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"  stop-color="#8a96a2"/>
+      <stop offset="50%" stop-color="#4a5662"/>
+      <stop offset="100%" stop-color="#1f2832"/>
+    </linearGradient>
+
+    <linearGradient id="metalHi" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d4dde4"/>
+      <stop offset="100%" stop-color="#7d8896"/>
+    </linearGradient>
+
+    <filter id="bigGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="32" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16" result="b"/>
+      <feOffset in="b" dx="0" dy="22"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+
+  <!-- ========== BACKGROUND ========== -->
+  <rect width="1024" height="1024" fill="url(#bgGrad)"/>
+
+  <!-- atmospheric back glow -->
+  <circle cx="512" cy="512" r="460" fill="#9dff3c" opacity="0.08"/>
+  <circle cx="512" cy="512" r="320" fill="#9dff3c" opacity="0.10"/>
+  <circle cx="512" cy="512" r="200" fill="#9dff3c" opacity="0.12"/>
+
+  <!-- subtle radial scan lines / energy rays from center -->
+  <g opacity="0.06" stroke="#9dff3c" stroke-width="2" fill="none">
+    <line x1="512" y1="60"   x2="512" y2="180"/>
+    <line x1="512" y1="844"  x2="512" y2="964"/>
+    <line x1="60"  y1="512"  x2="180" y2="512"/>
+    <line x1="844" y1="512"  x2="964" y2="512"/>
+    <line x1="180" y1="180"  x2="265" y2="265"/>
+    <line x1="844" y1="180"  x2="759" y2="265"/>
+    <line x1="180" y1="844"  x2="265" y2="759"/>
+    <line x1="844" y1="844"  x2="759" y2="759"/>
+  </g>
+
+  <!-- shadow plate under main object -->
+  <ellipse cx="512" cy="900" rx="320" ry="34" fill="#000000" opacity="0.45"/>
+
+  <!-- ========== MAIN OBJECT: gun-beaker hybrid, diagonal up-right ========== -->
+  <g transform="translate(512 512) rotate(-22) translate(-512 -512)">
+
+    <!-- =========== GRIP (pistol handle) =========== -->
+    <g transform="translate(310 580)">
+      <!-- main handle -->
+      <path d="M 0,0 L 220,0 L 250,290 L 30,310 Z"
+            fill="url(#metalGrad)" stroke="#0d1218" stroke-width="10" stroke-linejoin="round"/>
+      <!-- highlight strip -->
+      <path d="M 18,18 L 80,18 L 95,250 L 50,260 Z"
+            fill="url(#metalHi)" opacity="0.5"/>
+      <!-- grip texture grooves -->
+      <g stroke="#0d1218" stroke-width="6" stroke-linecap="round" opacity="0.85" fill="none">
+        <path d="M 110,40   Q 175,42  235,50"/>
+        <path d="M 115,90   Q 180,92  240,100"/>
+        <path d="M 122,140  Q 187,142 245,150"/>
+        <path d="M 128,190  Q 192,192 248,200"/>
+        <path d="M 134,240  Q 198,242 252,250"/>
+      </g>
+    </g>
+
+    <!-- =========== TRIGGER GUARD =========== -->
+    <path d="M 380,560
+             Q 380,690 510,690
+             L 600,690
+             Q 625,690 625,665
+             L 625,600
+             L 580,600
+             L 580,650
+             Q 580,655 575,655
+             L 510,655
+             Q 425,655 425,580
+             L 425,560 Z"
+          fill="#2a3340" stroke="#0d1218" stroke-width="9" stroke-linejoin="round"/>
+
+    <!-- trigger -->
+    <path d="M 500,580
+             L 558,580
+             Q 578,580 578,605
+             L 578,640
+             Q 578,652 562,652
+             L 526,652
+             Q 510,652 510,635
+             L 510,594 Z"
+          fill="#0d1218" stroke="#000" stroke-width="3"/>
+
+    <!-- =========== BEAKER BARREL (main body) =========== -->
+    <!-- back metal cap (joins grip to barrel) -->
+    <rect x="280" y="380" width="80" height="220" rx="12" fill="url(#metalGrad)" stroke="#0d1218" stroke-width="9"/>
+    <rect x="298" y="395" width="20" height="190" rx="6" fill="url(#metalHi)" opacity="0.5"/>
+
+    <!-- main glass body -->
+    <rect x="345" y="340" width="500" height="300" rx="44"
+          fill="#0a1a26" stroke="#0d1218" stroke-width="11"/>
+
+    <!-- toxic liquid (clipped to inside) -->
+    <g>
+      <defs>
+        <clipPath id="liquidClip2">
+          <rect x="355" y="350" width="480" height="280" rx="38"/>
+        </clipPath>
+      </defs>
+      <g clip-path="url(#liquidClip2)">
+        <!-- main fill -->
+        <rect x="345" y="410" width="500" height="230" fill="url(#toxicGrad)"/>
+        <!-- meniscus / surface wave -->
+        <path d="M 345,412 Q 420,395 510,412 T 700,412 T 845,412 L 845,440 L 345,440 Z"
+              fill="#e8ff95" opacity="0.85"/>
+        <!-- bubbles -->
+        <g fill="#ffffff">
+          <circle cx="430" cy="540" r="18" opacity="0.75"/>
+          <circle cx="430" cy="540" r="8"  opacity="0.95"/>
+          <circle cx="540" cy="495" r="22" opacity="0.7"/>
+          <circle cx="540" cy="495" r="10" opacity="0.95"/>
+          <circle cx="640" cy="555" r="14" opacity="0.7"/>
+          <circle cx="640" cy="555" r="6"  opacity="0.95"/>
+          <circle cx="720" cy="500" r="16" opacity="0.7"/>
+          <circle cx="720" cy="500" r="7"  opacity="0.95"/>
+          <circle cx="780" cy="570" r="11" opacity="0.65"/>
+          <circle cx="490" cy="600" r="9"  opacity="0.6"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- glass shine on top -->
+    <rect x="370" y="358" width="450" height="32" rx="16" fill="#ffffff" opacity="0.55"/>
+    <!-- glass shine on left edge -->
+    <rect x="370" y="380" width="22" height="240" rx="10" fill="#ffffff" opacity="0.35"/>
+
+    <!-- measurement lines (chemistry beaker detail) -->
+    <g stroke="#d9ff7a" stroke-width="5" stroke-linecap="round" opacity="0.7">
+      <line x1="378" y1="445" x2="408" y2="445"/>
+      <line x1="378" y1="500" x2="425" y2="500"/>
+      <line x1="378" y1="555" x2="408" y2="555"/>
+      <line x1="378" y1="610" x2="425" y2="610"/>
+    </g>
+
+    <!-- glass outline (re-stroke on top for crisp edge) -->
+    <rect x="345" y="340" width="500" height="300" rx="44"
+          fill="none" stroke="#0a1620" stroke-width="11"/>
+
+    <!-- =========== MUZZLE / BARREL TIP =========== -->
+    <!-- forward neck -->
+    <path d="M 845,400 L 945,395 L 970,410 L 970,570 L 945,585 L 845,580 Z"
+          fill="#0a1a26" stroke="#0d1218" stroke-width="9" stroke-linejoin="round"/>
+    <!-- toxic in neck -->
+    <rect x="855" y="430" width="100" height="125" fill="url(#toxicGrad)"/>
+    <rect x="858" y="410" width="15" height="160" rx="6" fill="#ffffff" opacity="0.4"/>
+
+    <!-- muzzle metal rim -->
+    <rect x="955" y="392" width="32" height="200" rx="7" fill="url(#metalHi)" stroke="#0d1218" stroke-width="6"/>
+
+    <!-- =========== ENERGY BLAST AT MUZZLE =========== -->
+    <g filter="url(#bigGlow)">
+      <circle cx="1030" cy="492" r="55" fill="#9dff3c" opacity="0.95"/>
+    </g>
+    <g>
+      <ellipse cx="1030" cy="492" rx="50" ry="42" fill="#e8ff95"/>
+      <ellipse cx="1030" cy="492" rx="30" ry="24" fill="#ffffff"/>
+      <!-- spark dots -->
+      <circle cx="1078" cy="475" r="11" fill="#9dff3c"/>
+      <circle cx="1095" cy="505" r="8"  fill="#9dff3c"/>
+      <circle cx="1068" cy="530" r="7"  fill="#d9ff7a"/>
+      <circle cx="1088" cy="445" r="6"  fill="#d9ff7a"/>
+      <circle cx="1050" cy="425" r="5"  fill="#e8ff95"/>
+    </g>
+
+    <!-- =========== TOP MECHANISM (bolt / slide above barrel) =========== -->
+    <rect x="380" y="298" width="430" height="48" rx="10"
+          fill="url(#metalGrad)" stroke="#0d1218" stroke-width="8"/>
+    <rect x="395" y="306" width="400" height="14" rx="6" fill="url(#metalHi)" opacity="0.55"/>
+    <!-- sight notch -->
+    <rect x="588" y="282" width="34" height="22" rx="4" fill="#0d1218"/>
+    <!-- bolt indicator (green LED) -->
+    <circle cx="430" cy="322" r="12" fill="#9dff3c" stroke="#0d1218" stroke-width="4"/>
+
+  </g>
+
+  <!-- ========== TOP VIGNETTE for depth ========== -->
+  <radialGradient id="vignette" cx="50%" cy="50%" r="78%">
+    <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000000" stop-opacity="0.45"/>
+  </radialGradient>
+  <rect width="1024" height="1024" fill="url(#vignette)"/>
+
+</svg>
